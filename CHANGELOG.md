@@ -1,5 +1,10 @@
 # 版本记录
 
+## Partners 新增千宿网络广告（2026-11-30，README-PARTNER-QIANSU）
+
+- README Partners 第二行右侧新增千宿网络广告，链接到 `https://www.qsu.hk/aff/WQWMVWIF`（附优惠码 `qsuyun888`）；原 Mac mini 广告由 `colspan="2"` 调整为第二行左侧，形成两列对齐布局。提供的广告图保留 1024×202 分辨率转为 PNG（`docs/partners/qiansu.png`），显示宽度 380。
+- 仅 README、广告素材与本记录变化，不影响运行能力或来源 manifest；回滚使用普通 revert。
+
 ## 新增日文 README（2026-11-20）
 
 - 依据 `README.en.md` 新增日文翻译 `README.ja.md`，并在中文、英文 README 的语言切换行加入“日本語”链接；中文 README 仍为原文，内容不一致时以中文为准。仅文档变更，CI 按 `tools/ci_scope.py` 只跑 Linux；回滚使用普通 revert。
