@@ -29,6 +29,13 @@ Claude-Guardian は Agent 向けの Skill です。作者とコミュニティ�
 
 <table align="center">
   <tr>
+    <td align="center" colspan="2">
+      <a href="https://proxylane.dev/go/cg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/partners/proxylane-ja-dark.png"><img src="docs/partners/proxylane-ja-light.png" alt="ProxyLane · Claude 用固定住宅 IP" width="780" /></picture></a>
+      <br />
+      ProxyLane · Claude 用の専有固定住宅 IP。ネイティブ ISP、IP とサブネットを厳格審査。コード <code>GUARDIAN30</code> で固定 IP が 30% オフ。画像をクリックで移動します。
+    </td>
+  </tr>
+  <tr>
     <td align="center">
       <a href="https://api.dpccgaming.xyz"><img src="docs/partners/dpcc-api.svg" alt="DPCC API" width="380" /></a>
       <br />
