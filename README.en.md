@@ -29,6 +29,13 @@ Claude-Guardian is a Skill for Agents. It hands your Agent the author's and comm
 
 <table align="center">
   <tr>
+    <td align="center" colspan="2">
+      <a href="https://proxylane.dev/go/cg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/partners/proxylane-en-dark.png"><img src="docs/partners/proxylane-en-light.png" alt="ProxyLane · static residential IP for Claude" width="780" /></picture></a>
+      <br />
+      ProxyLane · dedicated static residential IP for Claude: native ISP, strict IP and subnet screening. Code <code>GUARDIAN30</code> takes 30% off static IPs. Click the image to open.
+    </td>
+  </tr>
+  <tr>
     <td align="center">
       <a href="https://api.dpccgaming.xyz"><img src="docs/partners/dpcc-api.svg" alt="DPCC API" width="380" /></a>
       <br />
