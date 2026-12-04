@@ -51,7 +51,7 @@ Claude-Guardian 是一个给 Agent 用的 Skill。它把作者和社区的真实
 <table align="center">
   <tr>
     <td align="center" colspan="2">
-      <a href="https://proxylane.dev/go/cg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/partners/proxylane-zh-dark.png"><img src="docs/partners/proxylane-zh-light.png" alt="ProxyLane · Claude 专用静态住宅 IP" width="780" /></picture></a>
+      <a href="https://proxylane.dev/?r=xrrkv5c14udx9pfz41f62icz"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/partners/proxylane-zh-dark.png"><img src="docs/partners/proxylane-zh-light.png" alt="ProxyLane · Claude 专用静态住宅 IP" width="780" /></picture></a>
       <br />
       ProxyLane · Claude 专用独享静态住宅 IP，原生 ISP，严格筛查 IP 和子网，优惠码：<code>GUARDIAN30</code>（静态 IP 7 折），点击图片即可跳转
     </td>
