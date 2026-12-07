@@ -1,5 +1,9 @@
 # 版本记录
 
+## 补充 Windows 落地自建梯取舍说明（2026-12-07，EXIT-WIN-PROXY-20261207）
+
+- 在 `references/exit-consistency.md` 第 2 节与 `references/egress-ip-options.md` 补充简短说明：最终落地机为 Windows 时可对齐本机 Windows 的 TCP 指纹，但成本高于 Linux、缺 BBR 生态、与手机端（TTL 64）反向不匹配且保留代理延迟差；愿意购买 Windows VPS 时直接走 VPS 路线（4 核 8G + 官方 RDP）更省事，自建梯仍以 Linux 落地机为主。同步补充 `tests/test_guides.py` 断言；不改脚本与来源 manifest，回滚使用普通 revert。
+
 ## VPS 路线新增 Windows 推荐系统（4 核 8G + 官方 RDP）（2026-12-07，VPS-WINDOWS-RDP-20261207 / ADR-081）
 
 - VPS 路线（全程在 VPS 上使用）的推荐系统由仅 Ubuntu 24.04 扩展为 **Ubuntu 24.04 或 Windows**：Windows VPS 推荐配置 **4 核 8G**，使用 **Windows 官方 RDP 远程桌面**连接（Windows 自带 `mstsc`／macOS 微软官方 Windows App），同样保持环境一致、不与本机浏览器混用。

@@ -660,7 +660,8 @@ class GuidanceContracts(unittest.TestCase):
         for term in ("UA 声称的系统和浏览器，会被拿来和 TCP 指纹、TLS 指纹、JS 环境等对比，看是否自相矛盾",
                      "本机到出口这一段", "网站预期的 TTL 在 128 左右", "线路优秀的美国 VPS", "物理距离近的出口，例如日本", "本机也要用同系统，至少是接近的系统",
                      "内核就是 Linux，天生不用担心", "和 Linux 的 TTL 差异不大", "不要随意修改 UA",
-                     "navigator.platform", "Sec-CH-UA-*", "反而制造了矛盾", "保持浏览器原生 UA 最安全"):
+                     "navigator.platform", "Sec-CH-UA-*", "反而制造了矛盾", "保持浏览器原生 UA 最安全",
+                     "自建梯落地机也用 Windows", "缺少 BBR 生态"):
             self.assertIn(term, doc)
         self.assertIn("**Claude Desktop 最佳还是软路由**", doc)
         self.assertIn("Claude Desktop 最佳还是软路由", (REFS / "agent-remediation.md").read_text(encoding="utf-8"))
