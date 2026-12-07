@@ -22,7 +22,7 @@
 
 - **Android：**内核就是 Linux，天生不用担心。
 - **Mac 和 iOS：**和 Linux 的 TTL 差异不大。
-- **Windows：**UA 说是 Windows，网站预期的 TTL 在 128 左右（Windows 默认值），经 Linux 出口看到的是 64 左右（Linux、macOS、iOS、Android 的默认值），差得最远。Windows 用户在 Linux 客机里使用，按 [VM 路线](vm-guidance.md)装 Omarchy 客机；或者走 [VPS 路线](vps-guidance.md)，直接在 Linux 开发机上用。
+- **Windows：**UA 说是 Windows，网站预期的 TTL 在 128 左右（Windows 默认值），经 Linux 出口看到的是 64 左右（Linux、macOS、iOS、Android 的默认值），差得最远。Windows 用户在 Linux 客机里使用，按 [VM 路线](vm-guidance.md)装 Omarchy 客机；或者走 [VPS 路线](vps-guidance.md)，直接在 Ubuntu 开发机上用，或选 Windows VPS（推荐 4 核 8G，使用 Windows 官方 RDP 远程桌面连接）并直接以该 Windows VPS 自身 IP 作为出口（浏览器与出口同为 Windows，TTL 与 UA 一致；若再经 Linux 节点转发仍存在跨系统差异）。
 
 自建出口的系统在服务器上用 `cat /etc/os-release` 查。
 

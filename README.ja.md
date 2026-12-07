@@ -58,7 +58,7 @@ Claude-Guardian は Agent 向けの Skill です。作者とコミュニティ�
 | 📝 | **登録とアカウントの利用ペース** | 初心者向けの推奨構成（Apple アプリ内課金 + Gmail / Outlook + クリーンな個人 VPS IP + VM またはローカルマシン + Pro：返金成功率が高く安定）。メール登録、Gmail / Outlook / Proton、Free → Pro → Max の間隔、利用枠の使い方、教育機関メール。モバイル（iOS / Android）向けの BAN 対策チェックリスト |
 | 💳 | **サブスクリプションと支払い** | 「AI 支払い方法まとめ」から地域・デバイス・予算に合った候補を選び、リスクを説明します。支払いは必ずご自身で行います |
 | 🖥️ | **VM ルート** | ゲスト OS（Omarchy / macOS）、専用 LAN NIC、構築手順、fail-closed な `FlClash TUN` + `nftables` ファイアウォールスクリプト |
-| ☁️ | **VPS ルート** | VPS を開発マシンとして使用：Ubuntu 24.04、一貫した環境、`Xvfb + noVNC` リモートデスクトップ、VS Code Remote-SSH、`tmux`、受信ファイアウォールスクリプト |
+| ☁️ | **VPS ルート** | VPS を開発マシンとして使用：Ubuntu 24.04（`Xvfb + noVNC`、VS Code Remote-SSH、`tmux`、受信ファイアウォールスクリプト）または Windows（推奨スペック 4 コア 8 GB、Windows 公式 RDP リモートデスクトップ）、一貫した環境 |
 | 💻 | **ローカルルート** | Clash Verge / FlClash の TUN と DNS 設定、プロンプトで段階的に案内する Windows ファイアウォール、Mac の PF スクリプト（[受け入れ済みの範囲](skills/claude-guardian/references/local-firewall-prompts.md#mac)） |
 | 🔒 | **マシン全体の出口統一** | IPv4 のみ、IPv6 なし：厳格な TUN ルーティング、DNS、フォールバックルール、漏洩・障害訓練のための証拠チェックリスト（Mac、Windows）。`egress_verifier.py` が実際に観測した証拠から `established / violated / incomplete` を判定し、IP は表示しません |
 | 📈 | **回線最適化** | Agent が回線を項目ごとに診断・調整します：SSH ダイナミックフォワーディング、Realm リレー、BBR。いずれも元の値を記録し、ロールバックできます |
@@ -158,7 +158,7 @@ Agent があなたの段階、システム、目的を尋ねます。既に答�
 | --- | --- | --- |
 | **ローカル** `Clash Verge` `FlClash` `macOS PF` `Windows Firewall` | 自分の Mac / Windows を直接使う（デフォルトの提案） | Clash の TUN と DNS、Windows ファイアウォール、Mac の PF。[ローカル Clash とファイアウォール](skills/claude-guardian/references/local-firewall-prompts.md)を参照。出口 IP の入手元は[出口の入手元](skills/claude-guardian/references/egress-ip-options.md)を参照 |
 | **VM** `Omarchy` `macOS` `FlClash TUN` `nftables` | 仮想マシン内に独立した作業環境を作る | ゲスト OS は Omarchy 推奨（Mac ホストでは macOS）、専用 LAN NIC、構築手順、fail-closed なファイアウォールスクリプトは [VM ガイド](skills/claude-guardian/references/vm-guidance.md)に。直接到達できない対象向けのリバーストンネルとクラッシュ時の自己修復は[上級ルート](skills/claude-guardian/references/advanced-route.md)に |
-| **VPS** `Ubuntu 24.04` `Xvfb + noVNC` `Remote-SSH` `tmux` | リモートサーバーを開発マシンにする（Claude Code は VPS 上で実行） | 一貫した環境、リモートデスクトップ、ファイアウォール、回線最適化は [VPS ガイド](skills/claude-guardian/references/vps-guidance.md)に。サーバーを購入して SSH アクセスを渡せば、Agent が段階的な承認のもとでデプロイできます |
+| **VPS** `Ubuntu 24.04` `Windows 4C8G` `RDP` `Xvfb + noVNC` `Remote-SSH` `tmux` | リモートサーバーを開発マシンにする（VPS 上で完結して利用） | Ubuntu 24.04 または Windows（推奨 4 コア 8 GB、Windows 公式 RDP リモートデスクトップで接続）を推奨。一貫した環境、リモートデスクトップ、ファイアウォール、回線最適化は [VPS ガイド](skills/claude-guardian/references/vps-guidance.md)に。サーバーを購入して接続手段を渡せば、Agent が段階的な承認のもとでデプロイできます |
 
 3 つのルートは並列の選択肢であり、段階的なアップグレードではありません。VPS をネットワークの出口として使うことは、VPS ルートを選ぶことと同じではありません。プロキシやサーバーがまだない場合は、オフラインの事前確認から始められます。HTTP/mixed 入口と上流 SOCKS5 出口の違いについては、[環境の入口とルートの境界](docs/environment-entry-decision.md)を参照してください。
 

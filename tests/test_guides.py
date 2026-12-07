@@ -203,16 +203,29 @@ class GuidanceContracts(unittest.TestCase):
         vps = (REFS / "vps-guidance.md").read_text(encoding="utf-8")
         for term in ("开发机", "环境一致", "Ubuntu 24.04", "x86_64", "S08-vps-claude-tutorial.pdf",
                      "R02-vps-line-optimization.md", "vps-guard.sh", "install-flclash-killswitch.sh", "180 秒保险丝",
-                     "5900 和 6080 绝不直接开放到公网", "不要把本机浏览器和 VPS 混用", "egress-ip-options.md", "account-onboarding.md"):
+                     "5900 和 6080 绝不直接开放到公网", "不要把本机浏览器和 VPS 混用", "egress-ip-options.md", "account-onboarding.md",
+                     "推荐 Ubuntu 24.04 或 Windows", "4 核 8G", "Windows 官方 RDP 远程桌面", "mstsc",
+                     "不要直接对全公网 `0.0.0.0/0` 放开", "Windows Defender 防火墙"):
             self.assertIn(term, vps)
         routes = (REFS / "routes-and-platforms.md").read_text(encoding="utf-8")
         self.assertIn("P1a 系统、环境一致、出口与防火墙", routes)
         self.assertIn("属于本机路线选 IP 出口的选项", routes)
+        self.assertIn("4 核 8G", routes)
+        self.assertIn("Windows 官方 RDP 远程桌面", routes)
+        exit_doc = (REFS / "exit-consistency.md").read_text(encoding="utf-8")
+        self.assertIn("Windows VPS", exit_doc)
+        self.assertIn("Windows 官方 RDP 远程桌面", exit_doc)
         skill = (ROOT / "skills" / "claude-guardian" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("[vps-guidance.md](references/vps-guidance.md)", skill)
         vps_row = [l for l in skill.splitlines() if l.startswith("| VPS 路线（开发机")][0]
+        self.assertIn("Windows 4核8G RDP", vps_row)
         for link in ("S08-vps-claude-tutorial.pdf", "R02-vps-line-optimization.md", "vps-recommendations/INDEX.md", "S07-vps-script-catalog.md"):
             self.assertIn(link, vps_row)
+        for readme_name, marker in (("README.md", "Windows 官方 RDP 远程桌面"),
+                                    ("README.en.md", "official Windows RDP"),
+                                    ("README.ja.md", "Windows 公式 RDP リモートデスクトップ")):
+            readme = (ROOT / readme_name).read_text(encoding="utf-8")
+            self.assertIn(marker, readme, readme_name)
         root = ROOT / "skills" / "claude-guardian"
         for rel in ("sources/S08-vps-claude-tutorial.pdf", "sources/S08-extracted-text.md",
                     "sources/R02-vps-line-optimization.md", "sources/S03-source-text.md"):

@@ -684,3 +684,13 @@ Windows 仅允许 whole_machine 开启和新建快照。application_paths／缺�
 Windows 网页调用和 Python 控制链已退出；共享 HTML／CSS／JavaScript、killswitch.py 和 killswitch_ui.py 继续服务 Mac/Linux，并继续包含在跨平台包中。此次仅明确适用平台，不移除其他平台现有入口，不操作目标机已安装的服务或快捷方式。
 
 回归先在旧打包器上复现 Markdown 编辑后被拒，再验证修改后的正文原样入包、manifest 无需改写、两次包字节一致与 PDF 变化被拒。全套结果见 CHANGELOG 和 CI；风险是 Markdown 变更依赖 Git 审查，回滚使用普通 revert。
+
+## ADR-081：VPS 路线推荐系统新增 Windows（4 核 8G + 官方 RDP）（2026-12-07）
+
+需求 VPS-WINDOWS-RDP-20261207。全程在 VPS 上使用的路线（R-VPS）原仅推荐 Ubuntu 24.04（SSH + VS Code Remote-SSH + `Xvfb + noVNC`），现将推荐系统扩展为 **Ubuntu 24.04 或 Windows**。
+
+Windows VPS 明确两项要求：推荐配置 **4 核 8G**（保证系统、远程桌面、浏览器与开发工具流畅），连接方式使用 **Windows 官方 RDP 远程桌面**（Windows 自带“远程桌面连接” `mstsc`，macOS 用微软官方 Windows App），不装来历不明或无密码的第三方远程桌面工具。TCP 3389 不对全公网 `0.0.0.0/0` 放开，使用云厂商安全组与 Windows Defender 防火墙仅放行管理来源（固定公网 IP `/32` 或 Tailscale 网段），开启 NLA 与强密码；改动防火墙或 RDP 端口前确认云控制台独立救援入口并打快照（C 档）。
+
+出口与指纹口径同步：Windows VPS 直接以自身 IP 出口时，浏览器与 TCP 栈同为 Windows，满足出口与系统一致；若在其上再套 Linux 节点或家宽转发，仍存在跨系统 TCP 指纹差异，防火墙另按 Windows 本机指引并把 RDP 管理来源列为例外。
+
+同步更新 `vps-guidance.md`、`routes-and-platforms.md`（P1a）、`exit-consistency.md`、`source-library.md`、`SKILL.md`（同步精简重复句式使字节数回到 32000 以下）、`section-index.md`、三语 README 及 `tests/test_guides.py` 回归断言。不新增路线值、不改脚本与来源 manifest；Windows VPS 实机 RDP 部署未在 CI 或真实云主机实测（保持指导已写口径）。回滚使用普通 revert。

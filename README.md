@@ -91,7 +91,7 @@ Claude-Guardian 是一个给 Agent 用的 Skill。它把作者和社区的真实
 | 📝 | **注册与养号节奏** | 新手试错推荐组合（苹果内购 + Gmail／Outlook + VPS 纯净个人 IP + VM 或本机 + Pro，退款成功率高、稳定率高）；邮箱注册、Gmail / Outlook / Proton、Free → Pro → Max 的间隔、额度使用、并发、教育邮箱；手机端（iOS / Android）防封检查表 |
 | 💳 | **订阅与支付** | 按你的地区、设备、预算，从《AI 所有支付方式汇总》里挑候选并说明风险；付款始终由你本人完成 |
 | 🖥️ | **VM 路线** | 客机系统（Omarchy / macOS）、LAN 独立网卡、搭建顺序，以及 `FlClash TUN` + `nftables` 的 fail-closed 防火墙脚本 |
-| ☁️ | **VPS 路线** | 把 VPS 当开发机：Ubuntu 24.04、环境一致、`Xvfb + noVNC` 远程桌面、VS Code Remote-SSH、`tmux`、入站防火墙脚本 |
+| ☁️ | **VPS 路线** | 把 VPS 当开发机：推荐 Ubuntu 24.04（`Xvfb + noVNC`、VS Code Remote-SSH、`tmux`、入站防火墙脚本）或 Windows（推荐 4 核 8G，Windows 官方 RDP 远程桌面），环境一致 |
 | 💻 | **本机路线** | Clash Verge / FlClash 的 TUN 与 DNS 引导，Windows 系统防火墙用提示词一步步带你配，Mac 用 PF 脚本（已验收；[范围](skills/claude-guardian/references/local-firewall-prompts.md#mac)） |
 | 🔒 | **整机统一出口** | 整机只走 IPv4、不走 IPv6：`TUN` 严格路由、DNS、规则兜底、泄漏与故障演练的取证清单（Mac、Windows），`egress_verifier.py` 按你实际观察到的证据判定 `established / violated / incomplete`，不回显 IP |
 | 📈 | **线路优化** | Agent 逐项诊断并优化线路：SSH 动态转发、Realm 中转、BBR，每项都有原值记录和回滚 |
@@ -189,7 +189,7 @@ Agent 会先问你在哪个阶段、用什么系统、想达到什么目标，�
 | --- | --- | --- |
 | **本机** `Clash Verge` `FlClash` `macOS PF` `Windows Firewall` | 直接在自己的 Mac / Windows 上用（默认推荐） | Clash 的 TUN 与 DNS、Windows 系统防火墙、Mac 的 PF，见[本机的 Clash 与防火墙](skills/claude-guardian/references/local-firewall-prompts.md)；出口 IP 的来源见[出口来源](skills/claude-guardian/references/egress-ip-options.md) |
 | **VM** `Omarchy` `macOS` `FlClash TUN` `nftables` | 想在虚拟机里建一个独立的工作环境 | 客机首选 Omarchy（Mac 宿主首选 macOS），LAN 独立网卡，搭建顺序和 fail-closed 防火墙脚本见 [VM 指引](skills/claude-guardian/references/vm-guidance.md)；目标机无法直连时的反向隧道与崩溃自愈见[进阶路线](skills/claude-guardian/references/advanced-route.md) |
-| **VPS** `Ubuntu 24.04` `Xvfb + noVNC` `Remote-SSH` `tmux` | 把远程服务器当开发机（Claude Code 跑在 VPS 上） | 环境一致、远程桌面、防火墙和线路优化，见 [VPS 指引](skills/claude-guardian/references/vps-guidance.md)；你买好服务器、给出 SSH 后，Agent 可按分级授权帮你部署 |
+| **VPS** `Ubuntu 24.04` `Windows 4C8G` `RDP` `Xvfb + noVNC` `Remote-SSH` `tmux` | 把远程服务器当开发机（全程在 VPS 上使用） | 推荐 Ubuntu 24.04 或 Windows（推荐配置 4 核 8G，使用 Windows 官方 RDP 远程桌面连接）；环境一致、远程桌面、防火墙和线路优化见 [VPS 指引](skills/claude-guardian/references/vps-guidance.md)；买好服务器并给出访问方式后，Agent 可按分级授权帮你部署 |
 
 三条路线是并列的选择，不是升级顺序；把 VPS 当网络出口不等于选了 VPS 路线。还没买代理或服务器也没关系，可以先做离线预检。HTTP/mixed 入口和上游 SOCKS5 出口的区别见[环境入口与路线边界](docs/environment-entry-decision.md)。
 

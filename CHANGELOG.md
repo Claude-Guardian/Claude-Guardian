@@ -1,5 +1,12 @@
 # 版本记录
 
+## VPS 路线新增 Windows 推荐系统（4 核 8G + 官方 RDP）（2026-12-07，VPS-WINDOWS-RDP-20261207 / ADR-081）
+
+- VPS 路线（全程在 VPS 上使用）的推荐系统由仅 Ubuntu 24.04 扩展为 **Ubuntu 24.04 或 Windows**：Windows VPS 推荐配置 **4 核 8G**，使用 **Windows 官方 RDP 远程桌面**连接（Windows 自带 `mstsc`／macOS 微软官方 Windows App），同样保持环境一致、不与本机浏览器混用。
+- 同步补充 Windows VPS 的 RDP 安全与防火墙边界（开启 NLA 与强密码、TCP 3389 不对全公网 `0.0.0.0/0` 放开、云安全组与 Windows Defender 防火墙仅放行管理来源、改动前确认云控制台独立救援入口并按 C 档确认）、日常断开而非注销会话，以及出口与 TCP 指纹一致性说明（自身 IP 出口同为 Windows，再套 Linux 转发仍存在跨系统差异）。
+- 同步更新 `references/vps-guidance.md`、`references/routes-and-platforms.md`（P1a）、`references/exit-consistency.md`、`references/source-library.md`、`SKILL.md`（并精简冗余重复句式恢复至 32000 字节内）、重新生成 `references/section-index.md`，以及中／英／日三份 README 和 `tests/test_guides.py` 回归检查。不修改运行脚本与来源 manifest，不新增路线值。
+- 能力与验证边界：本次为文档指引与文档契约回归测试，不涉及真实云主机或目标机操作；真实 Windows VPS 的 RDP 与防火墙配置仍按目标机环境核对。本地 macOS / Python 3.13：`uv run --with PyYAML==6.0.3 python -m unittest discover -s tests -v` 1596 项（1562 通过、34 平台跳过），`node tests/webrtc-lifecycle.cjs` 28 场景、`python3 -m compileall -q skills/claude-guardian/scripts`、Wiki 29 页导出及两次 `python3 tools/package_skill.py --output <临时文件>` 字节一致均通过；三平台 push CI 与远端精确提交另行核实。回滚使用普通 revert。
+
 ## Partners 新增千宿网络广告（2026-11-30，README-PARTNER-QIANSU）
 
 - README Partners 第二行右侧新增千宿网络广告，链接到 `https://www.qsu.hk/aff/WQWMVWIF`（附优惠码 `qsuyun888`）；原 Mac mini 广告由 `colspan="2"` 调整为第二行左侧，形成两列对齐布局。提供的广告图保留 1024×202 分辨率转为 PNG（`docs/partners/qiansu.png`），显示宽度 380。
