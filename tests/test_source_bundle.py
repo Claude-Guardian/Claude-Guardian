@@ -55,7 +55,8 @@ class SourceBundleTests(unittest.TestCase):
                 names=archive.namelist()
                 self.assertTrue(all(info.create_system == 3 for info in archive.infolist()))
                 self.assertIn('claude-guardian/sources/S03-claude-experience.pdf',names)
-                self.assertIn('claude-guardian/sources/S11-vps-claude-local-execution.md', names)
+                s11_pdf = 'sources/S11-vps-claude-local-execution.pdf'
+                self.assertEqual(archive.read('claude-guardian/' + s11_pdf), (SKILL / s11_pdf).read_bytes())
                 for relative in edited:
                     self.assertEqual(archive.read('claude-guardian/' + relative),
                                      (root/'skills/claude-guardian'/relative).read_bytes())

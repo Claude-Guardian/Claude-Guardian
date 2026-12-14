@@ -113,7 +113,7 @@ S09 为外部仓库参考，未作为阅读来源原文随包提供。
 
 ### S11：Claude 在 VPS 运行，本机执行项目任务
 
-[阅读《如何让 Claude 运行在 VPS，同时又执行在本机》脱敏版](../sources/S11-vps-claude-local-execution.md)。用户问到 PccAgent、PCC Remote 或 VPS 上的 Claude Code 访问本机工作区时附此条。原 PDF 第 1–2 页说明架构和服务器配置，第 3–9 页展示 SSH、ACP、远程桌面及本机前端。随包提供文字整理版；原 PDF 的个人截图和连接信息保留在原始附件。目标机的实际出口、文件访问和命令执行分别核验。
+[打开《如何让 Claude 运行在 VPS，同时又执行在本机》原始 9 页 PDF](../sources/S11-vps-claude-local-execution.pdf)。用户问到 PccAgent、PCC Remote 或 VPS 上的 Claude Code 访问本机工作区时附此条。第 1–2 页说明架构和服务器配置，第 3–9 页展示 SSH、ACP、远程桌面及本机前端。第 2 页含商家推广链接及优惠码。目标机的实际出口、文件访问和命令执行分别核验。
 
 ## 补充资料集合：R01 VPS 推荐报告集（业务／性价比／高端家宽）
 

@@ -2,9 +2,9 @@
 
 ## 收录 S11：Claude 在 VPS 运行，本机执行任务（2026-12-14，SOURCE-S11-20261214 / ADR-082）
 
-- 从用户提供的 9 页 PDF 整理 PccAgent、PCC Remote 和兼容 ACP 前端的使用方式，附原页码导航。分发脱敏 Markdown，省略截图、凭据、连接信息和商家推广链接。
-- 同步资料清单、Skill 主题入口、VPS 指引、Wiki 导出和打包契约。验收限于仓库文档与分发；目标机的请求出口和本机执行待实际核验。回滚使用普通 revert。
-- 本地 macOS 验证：`uv run --no-project --with-requirements requirements-dev.txt python -m unittest discover -s tests -v` 共 1596 项，1562 通过、34 项按平台跳过；`node tests/webrtc-lifecycle.cjs` 28 个合成场景通过；`python3 -m compileall -q skills/claude-guardian/scripts`、两次 `python3 tools/package_skill.py --output <临时文件>` 字节一致、`python3 tools/export_wiki.py --output <临时目录>` 导出 30 页均通过。
+- 收录用户提供的原始 9 页 PDF，介绍 PccAgent、PCC Remote 和兼容 ACP 前端。保留原始截图、商家推广链接及优惠码。撤销此前的 Markdown 转写及对应 Wiki 页面配置。
+- 同步资料清单、Skill 主题入口和 VPS 指引，打包校验原件哈希。验收覆盖文档和分发；目标机的请求出口和本机执行待实际核验。回滚使用普通 revert。
+- 本地 macOS 验证：`uv run --no-project --with-requirements requirements-dev.txt python -m unittest discover -s tests -v` 共 1596 项，1562 通过、34 项按平台跳过。Node 合成测试 28 项、Python 编译、双份 ZIP 一致性、包内 PDF 与原件逐字节对比和 29 页 Wiki 导出均通过。
 
 ## 补充 Windows 落地自建梯取舍说明（2026-12-07，EXIT-WIN-PROXY-20261207）
 
