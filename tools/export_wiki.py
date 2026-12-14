@@ -50,6 +50,7 @@ PAGES = [
     ('S07 IP 质量与网络测试清单', 'sources/S07-vps-script-catalog.md', '来源资料'),
     ('VPS Claude 教程 文字版', 'sources/S08-extracted-text.md', '来源资料'),
     ('S10 Windows 部署经验与桌面开关复盘', 'sources/S10-windows-deployment-sanitized.md', '来源资料'),
+    ('S11 Claude 在 VPS 运行并在本机执行', 'sources/S11-vps-claude-local-execution.md', '来源资料'),
     ('VPS 推荐报告', 'sources/vps-recommendations/INDEX.md', '来源资料'),
     ('VPS 线路优化与家宽中转教程', 'sources/R02-vps-line-optimization.md', '来源资料'),
 ]

@@ -14,7 +14,7 @@ SKILL = ROOT / 'skills/claude-guardian'
 class SourceBundleTests(unittest.TestCase):
     def test_manifest_checks_binary_sources_without_pinning_markdown(self):
         manifest = json.loads((SKILL / 'sources/manifest.json').read_text(encoding='utf-8'))
-        self.assertEqual({s['id'] for s in manifest['sources']}, {'S01','S02','S03','S04','S05','S06','S07','S08','S10'})
+        self.assertEqual({s['id'] for s in manifest['sources']}, {'S01','S02','S03','S04','S05','S06','S07','S08','S10','S11'})
         for source in manifest['sources'] + manifest.get('collections', []):
             records=[(source['path'],source.get('distributed_sha256'))]
             records.extend((c['path'],c.get('sha256')) for c in source.get('companions',[]))
@@ -55,6 +55,7 @@ class SourceBundleTests(unittest.TestCase):
                 names=archive.namelist()
                 self.assertTrue(all(info.create_system == 3 for info in archive.infolist()))
                 self.assertIn('claude-guardian/sources/S03-claude-experience.pdf',names)
+                self.assertIn('claude-guardian/sources/S11-vps-claude-local-execution.md', names)
                 for relative in edited:
                     self.assertEqual(archive.read('claude-guardian/' + relative),
                                      (root/'skills/claude-guardian'/relative).read_bytes())

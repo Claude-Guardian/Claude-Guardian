@@ -1,5 +1,11 @@
 # 版本记录
 
+## 收录 S11：Claude 在 VPS 运行，本机执行任务（2026-12-14，SOURCE-S11-20261214 / ADR-082）
+
+- 从用户提供的 9 页 PDF 整理 PccAgent、PCC Remote 和兼容 ACP 前端的使用方式，附原页码导航。分发脱敏 Markdown，省略截图、凭据、连接信息和商家推广链接。
+- 同步资料清单、Skill 主题入口、VPS 指引、Wiki 导出和打包契约。验收限于仓库文档与分发；目标机的请求出口和本机执行待实际核验。回滚使用普通 revert。
+- 本地 macOS 验证：`uv run --no-project --with-requirements requirements-dev.txt python -m unittest discover -s tests -v` 共 1596 项，1562 通过、34 项按平台跳过；`node tests/webrtc-lifecycle.cjs` 28 个合成场景通过；`python3 -m compileall -q skills/claude-guardian/scripts`、两次 `python3 tools/package_skill.py --output <临时文件>` 字节一致、`python3 tools/export_wiki.py --output <临时目录>` 导出 30 页均通过。
+
 ## 补充 Windows 落地自建梯取舍说明（2026-12-07，EXIT-WIN-PROXY-20261207）
 
 - 在 `references/exit-consistency.md` 第 2 节与 `references/egress-ip-options.md` 补充简短说明：最终落地机为 Windows 时可对齐本机 Windows 的 TCP 指纹，但成本高于 Linux、缺 BBR 生态、与手机端（TTL 64）反向不匹配且保留代理延迟差；愿意购买 Windows VPS 时直接走 VPS 路线（4 核 8G + 官方 RDP）更省事，自建梯仍以 Linux 落地机为主。同步补充 `tests/test_guides.py` 断言；不改脚本与来源 manifest，回滚使用普通 revert。

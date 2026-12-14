@@ -694,3 +694,9 @@ Windows VPS 明确两项要求：推荐配置 **4 核 8G**（保证系统、远�
 出口与指纹口径同步：Windows VPS 直接以自身 IP 出口时，浏览器与 TCP 栈同为 Windows，满足出口与系统一致；若在其上再套 Linux 节点或家宽转发，仍存在跨系统 TCP 指纹差异，防火墙另按 Windows 本机指引并把 RDP 管理来源列为例外。
 
 同步更新 `vps-guidance.md`、`routes-and-platforms.md`（P1a）、`exit-consistency.md`、`source-library.md`、`SKILL.md`（同步精简重复句式使字节数回到 32000 以下）、`section-index.md`、三语 README 及 `tests/test_guides.py` 回归断言。不新增路线值、不改脚本与来源 manifest；Windows VPS 实机 RDP 部署未在 CI 或真实云主机实测（保持指导已写口径）。回滚使用普通 revert。
+
+## ADR-082：收录 VPS 运行 Claude 与本机执行的案例（2026-12-14）
+
+需求 SOURCE-S11-20261214。将 9 页原 PDF 整理为 S11 脱敏 Markdown，保留原文件名、输入哈希和页码导航。公开版省略个人截图、连接信息、凭据与商家推广链接。资料随 Skill 打包，也可由仓库生成 Wiki 页面。
+
+S11 补充 VPS 路线的本机工作区用法。验收分别核对模型请求出口、本机文件访问和命令执行位置，沿用现有接触和分级授权规则。此轮交付为文档与分发验证，目标机实测状态为未执行。回滚使用普通 revert。
