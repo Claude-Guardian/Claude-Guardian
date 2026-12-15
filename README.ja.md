@@ -37,12 +37,12 @@ Claude-Guardian は Agent 向けの Skill です。作者とコミュニティ�
   </tr>
   <tr>
     <td align="center">
-      <a href="https://api.dpccgaming.xyz"><img src="docs/partners/dpcc-api.svg" alt="DPCC API" width="380" /></a>
+      <a href="https://api.dpccgaming.xyz"><img src="docs/partners/dpcc-api.webp" alt="DPCC API" width="380" /></a>
       <br />
       自分で設定したくない場合は DPCC API をお試しください。画像をクリックしてください。
     </td>
     <td align="center">
-      <a href="https://api.dpccgaming.xyz/guardian"><img src="docs/partners/guardian-setup.svg" alt="Claude-Guardian 設定代行サービスと Skill ウェブサイト" width="380" /></a>
+      <a href="https://api.dpccgaming.xyz/guardian"><img src="docs/partners/guardian-setup.webp" alt="Claude-Guardian 設定代行サービスと Skill ウェブサイト" width="380" /></a>
       <br />
       自分で設定したくない場合は、設定代行サービスと Skill ウェブサイトはこちら。画像をクリックしてください。
     </td>
