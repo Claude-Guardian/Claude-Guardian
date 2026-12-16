@@ -4,16 +4,15 @@
 
 **Your Agent, armed with real-world experience, helps you prepare, check and stabilize your Claude environment.**
 
-Pre-subscription prep · Account signup and pacing · Fixed egress IP · Local / VM / VPS routes · Firewall and route optimization · Tiered authorization
+Pre-subscription prep · Account pacing · Fixed egress IP · Local / VM / VPS · Firewall & route tuning · Tiered authorization
 
 <p>
   <a href="https://trendshift.io/repositories/315286?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-315286" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/315286/daily?language=Python" alt="DUNHKpcc%2FClaude-Guardian | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/315286?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-315286" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/315286/daily" alt="DUNHKpcc%2FClaude-Guardian | Trendshift" width="250" height="55"/></a>
 </p>
 
 [中文](README.md) · **English** · [日本語](README.ja.md)
 
-[What it does](#what-it-does) · [Ground rules](#ground-rules) · [How it works](#how-it-works) · [Tiered authorization](#tiered-authorization-you-dont-need-to-be-there-for-every-step) · [Quick start](#quick-start) · [Choosing a route](#choosing-a-route) · [Docs](#documentation)
+[Capabilities](#capabilities) · [Ground rules](#ground-rules) · [Tiered authorization](#tiered-authorization) · [Quick start](#quick-start) · [Routes](#routes) · [Docs](#documentation)
 
 [GPL-3.0-only](LICENSE) · [Changelog](CHANGELOG.md) · [Decision log](docs/decisions.md) · [Report an issue](https://github.com/DUNHKpcc/Claude-Guardian/issues)
 
@@ -21,9 +20,9 @@ Pre-subscription prep · Account signup and pacing · Fixed egress IP · Local /
 
 ---
 
-Claude-Guardian is a Skill for Agents. It hands your Agent the author's and community's real experience, a curated source library and a set of scripts, so the Agent can walk you through preparing your subscription, account, network egress and runtime environment **according to your needs and setup**. Everyone's system, network, budget and goals differ, so it learns about you first and suggests what fits; high-risk steps are yours to decide.
+Claude-Guardian is a Skill for Agents: it equips your Agent with real-world experience, curated references, and scripts to prepare your Claude subscription, account, fixed egress, and runtime environment for your specific setup—while keeping high-risk decisions with you.
 
-> The Chinese [README.md](README.md) is the source text; where the two differ, the Chinese version wins. The source library under `skills/` is in Chinese.
+> The Chinese [README.md](README.md) is the source text; where they differ, the Chinese version wins. The source library under `skills/` is in Chinese.
 
 ## Partners
 
@@ -49,71 +48,42 @@ Claude-Guardian is a Skill for Agents. It hands your Agent the author's and comm
   </tr>
 </table>
 
-## What it does
+## Capabilities
 
-| | Capability | What it does |
-| --- | --- | --- |
-| 🧭 | **Route selection** | Helps you choose between local, virtual machine (VM) and remote server (VPS), explaining each route's scope, cost and who it suits |
-| 🌐 | **Fixed egress IP** | Compares three sources (clean airport/proxy service, self-built proxy optionally with a residential exit, shared residential line) and their trade-offs; a short prompt for a self-built `3x-ui` + optimized-route VPS; 17 recommendation reports when picking a VPS |
-| 📝 | **Signup and account pacing** | A recommended beginner combo (Apple in-app purchase + Gmail / Outlook + a clean personal VPS IP + VM or local machine + Pro: high refund success and stability); email signup, Gmail / Outlook / Proton, Free → Pro → Max intervals, quota use, education email; an anti-ban checklist for mobile (iOS / Android) |
-| 💳 | **Subscription and payment** | Picks candidates from the "all AI payment methods" summary by your region, device and budget and explains the risks; you always pay yourself |
-| 🖥️ | **VM route** | Guest OS (Omarchy / macOS), dedicated LAN NIC, build order, and a fail-closed `FlClash TUN` + `nftables` firewall script |
-| ☁️ | **VPS route** | Use a VPS as the dev machine: Ubuntu 24.04 (`Xvfb + noVNC`, VS Code Remote-SSH, `tmux`, inbound firewall script) or Windows (4 vCPU / 8 GB RAM recommended, official Windows RDP remote desktop), with a consistent environment |
-| 💻 | **Local route** | Clash Verge / FlClash TUN and DNS setup, Windows firewall guided step by step with prompts, PF script on Mac ([accepted scope](skills/claude-guardian/references/local-firewall-prompts.md#mac)) |
-| 🔒 | **Whole-machine uniform egress** | IPv4 only, no IPv6: strict TUN routing, DNS, fallback rules, and evidence checklists for leak and failure drills (Mac, Windows). `egress_verifier.py` rules `established / violated / incomplete` from the evidence you actually observed, without echoing the IP |
-| 📈 | **Route optimization** | The Agent diagnoses and tunes the route item by item: SSH dynamic forwarding, Realm relay, BBR, each with a recorded original value and a rollback |
-| 🩺 | **Failure triage** | `403` / `429` / `529`, billing conflicts, suspected credential leaks: pause retries, gather evidence, then propose the next step |
-| 🧹 | **Cleanup planning** | Plans cleanup of Claude leftovers (Mac, Windows, Linux), moving conversation records only after asking you; after a ban, also clears proxy-client logs, VPN logs and IP-lookup commands in shell history; isolation (recoverable) is confirmed by you, nothing is permanently deleted, source code, Git history and Codex are left alone |
-| 📚 | **Sources with every answer** | Each answer links its sources; beyond them it can search Linux.do, NodeSeek, IDC Flare, V2EX, Reddit and X, labelling source and date; also usable as a search tool for VPS, residential-IP, route and ban-experience posts |
+| Capability | What it covers |
+| --- | --- |
+| 🧭 **Routes & fixed egress** | Choose between Local / VM / VPS; compare clean proxy services, self-built proxies (`3x-ui` prompt + 17 VPS reports), and shared residential lines |
+| 📝 **Signup, payment & pacing** | Payment candidates by region/budget; beginner combo, Free → Pro → Max intervals, quota & concurrency; iOS/Android checklist & ban-appeal template |
+| 🖥️ **Runtime & firewalls** | Local (Clash TUN/DNS, Windows firewall prompts, Mac PF script [accepted](skills/claude-guardian/references/local-firewall-prompts.md#mac)), VM (Omarchy/macOS + `nftables`), VPS (Ubuntu `Xvfb + noVNC` / Windows 4 vCPU 8 GB via `official Windows RDP`) |
+| 🔒 **Whole-machine IPv4 egress** | Strict TUN routing, IPv6 block, DNS/UDP/failure drills; `egress_verifier.py` rules from observed evidence without echoing IPs |
+| 📈 **Triage, tuning & cleanup** | `403`/`429`/`529` & leak triage; step-by-step SSH/Realm/BBR tuning with rollback; recoverable isolation of old Claude data, proxy/VPN logs & disallowed tools (leaves code, Git & Codex untouched) |
+| 📚 **State machine & citations** | Conditional interview scoped to your route with cited sources; optional search on Linux.do, NodeSeek, IDC Flare, V2EX, Reddit & X with dates |
 
 ## Ground rules
 
-- **Money and accounts are yours:** you pay, sign up, log in, and do KYC and OAuth yourself.
-- **No credentials needed:** you never hand over IPs, subscription links, passwords, UUIDs or full configs.
-- **No Claude during prep:** the client is not started, logged into or contacted.
-- **Adapted to your environment:** the author has used these tutorials and scripts on their own Mac, Windows, VM and VPS. Your system and app versions may differ, so the Agent checks first, adapts to the differences, and rolls back if something goes wrong.
-- **Nobody can guarantee you won't be banned:** prices and access change fast; glance at the official pages before buying.
+- **Money and accounts are yours:** you handle payments, signups, logins, KYC, and OAuth yourself.
+- **No credentials needed:** never share IPs, subscription links, passwords, UUIDs, or full configs.
+- **No Claude during prep:** do not launch, log into, or contact Claude before setup is ready.
+- **Adapted to your environment:** tested on the author's Mac, Windows, VM, and VPS; the Agent checks your versions first, adapts, and rolls back on failure.
+- **No ban guarantees:** pricing and enforcement change fast—check official pages before buying.
 
-## How it works
+## Tiered authorization
 
-```mermaid
-flowchart LR
-    U["You: needs and environment"] --> A["Agent<br/>understand, judge, explain"]
-    S["Skill<br/>experience · sources · rules"] --> A
-    A --> Q["Interview state machine<br/>what to ask · which sources to attach · authorization record"]
-    A --> R["Source library<br/>S01–S08 · S10–S11 · R01 · R02"]
-    A --> X["Scripts and prompts<br/>run by you or after approval"]
-    Q --> A
-    X --> V["Verification and rollback"]
-```
-
-- **Agent-led:** understands your needs, picks sources, explains results and decides the next step. The same Skill gives different people different approaches.
-- **State machine as a backstop:** over a hundred interview questions are scheduled by condition; route-specific questions come only after you choose a route, and each assessment lists the sources to attach.
-- **Scripts run as documented:** VM setup, firewall and similar scripts are run by you, or by the Agent once you approve.
-
-## Tiered authorization: you don't need to be there for every step
-
-Only the points that really matter need you. Changes fall into three tiers by risk; see [authorization tiers](skills/claude-guardian/references/authorization-tiers.md):
+Only critical steps require your confirmation (see [authorization tiers](skills/claude-guardian/references/authorization-tiers.md)); approvals are recorded from your chat replies:
 
 | Tier | What you do | Includes |
 | --- | --- | --- |
-| 🟢 **A: do within scope** | Confirm the scope once after route and goal are set | Read-only diagnosis, research, proposals, dry runs |
-| 🟡 **B: approve the whole plan once** | Approve one plan; the Agent runs it continuously and undoes it on failure | Installing a client, adding allow rules, foreground forwarding, temporary BBR switch, installing TUN |
-| 🔴 **C: confirm on the spot** | The Agent pauses at that step; reply whenever you see it | Default-outbound block, enabling a firewall, SSH changes, persistent kernel changes, data cleanup, accounts and money, credentials, organization devices, contacting Claude |
-
-Approvals and confirmations come from your explicit reply in the conversation and are recorded in the interview state; a route change needs fresh confirmation.
+| 🟢 **A: do within scope** | Confirm scope once after picking a route | Read-only diagnostics, research, proposals, dry runs |
+| 🟡 **B: approve plan once** | Approve one plan; Agent runs and undoes on failure | Installing clients, allow rules, foreground forwarding, temporary BBR, TUN |
+| 🔴 **C: confirm on the spot** | Agent pauses until you confirm | Default-outbound block, enabling firewalls, SSH edits, persistent kernel changes, cleanup, money/accounts, credentials, org devices, touching Claude |
 
 ## Quick start
 
 ### 1. Install the Skill
 
-Copy the [`skills/claude-guardian`](skills/claude-guardian) folder from this repository into the Codex Skill directory you use, keeping its internal structure. Keep the root [LICENSE](LICENSE) when redistributing.
+Requires Codex with Skills support and **Python 3.10+** (no auto-installed dependencies; docs are readable standalone, optional PyYAML only for some static YAML checks).
 
-- Requires Codex with Skills support; scripts need **Python 3.10+**
-- The Skill and references can be read directly; you can look things up without running any script
-- The project never installs Python, proxy tools or background services by itself; some static YAML features need the optional PyYAML and stop with an explanation if it is missing
-
-On macOS / Linux, run in Bash (skip `git clone` if you already have the repository):
+On macOS / Linux (skip `git clone` if you already have the repo):
 
 ```bash
 git clone https://github.com/DUNHKpcc/Claude-Guardian.git
@@ -129,115 +99,49 @@ git clone https://github.com/DUNHKpcc/Claude-Guardian.git
 )
 ```
 
-You should end up with `~/.codex/skills/claude-guardian/SKILL.md`. The command stops on an existing target (including symlinks) to avoid nested copies or overwriting customizations; to update, inspect the diff, back up, and migrate the files you need by hand.
+- **Windows:** copy `skills\claude-guardian` into `%USERPROFILE%\.codex\skills\claude-guardian` (back up and migrate manually if a folder already exists).
+- **Updates:** each session runs read-only `scripts/update_check.py check` against `main` and updates with backup only after your approval (see [Skill updates](skills/claude-guardian/references/skill-update.md)).
 
-**Updates:** at the start of each session the Agent runs `scripts/update_check.py check` (read-only, contacts only GitHub) to compare every file with the repository's main branch and tells you what changed recently. With your approval it backs up the current Skill outside the Skill directory, keeps the files you changed yourself, and switches to the new version; see [Skill updates](skills/claude-guardian/references/skill-update.md).
-
-On Windows, download or clone the repository, create any missing parent directories in your Codex Skill directory (usually `%USERPROFILE%\.codex\skills`), and copy the whole `claude-guardian` folder there. Confirm the result is `skills\claude-guardian\SKILL.md`; if a same-named target exists, inspect, back up and migrate by hand rather than merging or overwriting.
-
-### 2. Start a conversation in Codex
+### 2. Start in Codex
 
 ```text
 $claude-guardian
 I'm preparing my first Claude subscription, on a Mac. Compare local and VM first, then decide how to check.
 ```
 
-The Agent asks about your stage, system and goal, without repeating questions you already answered; urgent failures and cleanup tasks go straight to their own flows.
+**Flow:** state your goal → pick local / VM / VPS → share available network resources → confirm check scope → inspect → approve by tier. Stopping at comparisons touches nothing.
 
-### 3. Pick a route, then check
-
-**Say what you want this time → choose local / VM / VPS → describe the network resources you have → confirm the check scope → check → approve the plan by tier**
-
-If you only want to understand the subscription or compare options, stop at the explanation stage; your device is left untouched.
-
-## Choosing a route
-
-**If the target machine already has an Agent, work directly on that machine.** OpenSSH, Tailscale, NAT traversal and remote failure drills belong to the optional [local-route extension for remote assistance](skills/claude-guardian/references/local-advanced-route.md). They are not prerequisites for the local route.
-
-| Route | For | Main content |
-| --- | --- | --- |
-| **Local** `Clash Verge` `FlClash` `macOS PF` `Windows Firewall` | Using your own Mac / Windows directly (the default suggestion) | Clash TUN and DNS, Windows firewall, PF on Mac; see [local Clash and firewall](skills/claude-guardian/references/local-firewall-prompts.md); egress IP sources in [egress sources](skills/claude-guardian/references/egress-ip-options.md) |
-| **VM** `Omarchy` `macOS` `FlClash TUN` `nftables` | A separate working environment inside a virtual machine | Guest OS preferably Omarchy (macOS on a Mac host), dedicated LAN NIC, build order and fail-closed firewall scripts in the [VM guide](skills/claude-guardian/references/vm-guidance.md); reverse tunnel and crash self-healing for a target you cannot reach directly in the [advanced route](skills/claude-guardian/references/advanced-route.md) |
-| **VPS** `Ubuntu 24.04` `Windows 4C8G` `RDP` `Xvfb + noVNC` `Remote-SSH` `tmux` | A remote server as the dev machine (full workflow on the VPS) | Recommends Ubuntu 24.04 or Windows (4 vCPU / 8 GB RAM recommended, connected via official Windows RDP); consistent environment, remote desktop, firewall and route optimization in the [VPS guide](skills/claude-guardian/references/vps-guidance.md); once you buy a server and grant access, the Agent can deploy it under tiered authorization |
-
-The three routes are parallel choices, not an upgrade path; using a VPS as a network exit is not the same as choosing the VPS route. No proxy or server yet? You can start with an offline pre-check. For the difference between an HTTP/mixed entry and an upstream SOCKS5 exit, see [environment entry and route boundaries](docs/environment-entry-decision.md).
-
-Cleaning Claude data from an old device: macOS has a built-in host, see the [cleanup interface guide](skills/claude-guardian/references/cleanup-cli-usage.md); Windows uses a [PowerShell prompt](skills/claude-guardian/references/windows-cleanup.md) based on the official paths, Linux has its own [Linux cleanup](skills/claude-guardian/references/linux-cleanup.md). After a ban, proxy-client logs, VPN logs and IP-lookup commands in shell history are covered by [trace cleanup](skills/claude-guardian/references/trace-cleanup.md); jailbreak and reverse-proxy-distribution tools installed into Claude are removed per [illegal tools cleanup](skills/claude-guardian/references/illegal-tools-cleanup.md).
-
-For the full rules see [contact and authorization boundaries](skills/claude-guardian/references/contact-and-safety.md) and the [network evidence notes](skills/claude-guardian/references/network-and-remedies.md).
-
-## Examples
-
-| What you want | What to say |
+| Goal | Example prompt |
 | --- | --- |
-| Prepare a first subscription | "I'm on Windows and preparing my first subscription. Explain what needs confirming, then decide the route." |
-| Local route, check the network | "I'm using this locally and the proxy config is imported. Help me confirm it is in effect." |
-| Compare VM and VPS | "Compare these two routes. Don't check any device or deploy anything yet." |
-| Handle an existing error | "Claude Code is erroring. Gather the existing evidence, then give the smallest fix." |
+| First subscription | "I'm on Windows and preparing my first subscription. Explain what needs confirming, then decide the route." |
+| Verify local proxy | "I'm using this locally and the proxy config is imported. Help me confirm it is in effect." |
+| Compare routes | "Compare VM and VPS. Don't check any device or deploy anything yet." |
+| Triage an error | "Claude Code is erroring. Gather the existing evidence, then give the smallest fix." |
 
-<details>
-<summary><strong>For developers: command-line entry points</strong></summary>
+## Routes
 
-Run these from the repository root. `interview_cli.py` is recommended for the full interview; `guardian.py interview` is a simplified compatible entry.
+The three routes are parallel options (using a VPS as a network exit is not the VPS route). If the target machine already runs an Agent, work directly on it.
 
-```sh
-python3 skills/claude-guardian/scripts/guardian.py --help
-python3 skills/claude-guardian/scripts/interview_cli.py --target-ref laptop-a --account-ref account-a
-```
-
-`laptop-a` and `account-a` are local aliases, not device or account identifiers. The interview prints the next question and stage assessment and does not save by default; use `--output` to save explicitly, and resume per the [interview notes](docs/interview-resume.md).
-
-The target binding for `check` must come from the actual host and user confirmation; authorization cannot be fabricated. `analyze` / `plan` process local structured facts; see samples in [`tests/fixtures/`](tests/fixtures). Synthetic data must keep its synthetic marker, and importing a report does not restore execution permission. See the [inventory notes](docs/inventory-cli.md) for the full contract.
-
-On Windows, use whichever Python 3 launcher is actually available, such as `py -3`. Platform support of each entry point follows its own help and docs; passing cross-platform core tests does not mean every host interface is available.
-
-### CLI and script index
-
-All paths are under `skills/claude-guardian/scripts/`; run commands from the repository root.
-
-| Script | Purpose | Example |
+| Route | Best for | Core docs |
 | --- | --- | --- |
-| `interview_cli.py` | Full interview, single-question scheduling and resume | `python3 skills/claude-guardian/scripts/interview_cli.py --target-ref laptop-a --account-ref account-a` |
-| `guardian.py` | Simplified interview, local system and proxy-settings check, offline analysis and planning | `python3 skills/claude-guardian/scripts/guardian.py --help` |
-| `network_check.py` | Basic network check: route, IPv4 exit, IPv6 blocked, DNS leak, UDP, failure drill (macOS, Windows, Linux) | `python3 skills/claude-guardian/scripts/network_check.py run --target-ref laptop-a` |
-| `egress_verifier.py` | Whole-machine IPv4-only judgement | `python3 skills/claude-guardian/scripts/egress_verifier.py check --input evidence.json` |
-| `status_dashboard.py` | Offline HTML dashboard from a report; `--network` adds the network check | `python3 skills/claude-guardian/scripts/status_dashboard.py --input report.json --network net.json --output dashboard.html` |
-| `inventory_cli.py` | Capability query, gate status and static config audit | `python3 skills/claude-guardian/scripts/inventory_cli.py capabilities` |
-| `agent_remediation.py` | Selects repair actions from a report | `python3 skills/claude-guardian/scripts/agent_remediation.py --help` |
-| `repair_cli.py` | Exact-file precheck, plan, diff and execution; writes the `rules-prepend` extension of Clash Verge Rev 2.5.8 on Mac | `python3 skills/claude-guardian/scripts/repair_cli.py --help` |
-| `recovery_cli.py` | Receipt-based check and exact-file restore (POSIX) | `python3 skills/claude-guardian/scripts/recovery_cli.py --help` |
-| `cleanup_cli.py`, `native_cleanup_mac.py` | Claude local-data cleanup; built-in host on macOS | `python3 skills/claude-guardian/scripts/native_cleanup_mac.py --help` |
-| `serve_webrtc.py` | Temporary loopback WebRTC test page | `python3 skills/claude-guardian/scripts/serve_webrtc.py --help` |
+| **Local** `Clash` `PF` `Windows Firewall` | Running directly on your Mac / Windows (default) | [Local Clash & firewall](skills/claude-guardian/references/local-firewall-prompts.md) · [Egress sources](skills/claude-guardian/references/egress-ip-options.md) · [Remote assistance](skills/claude-guardian/references/local-advanced-route.md) |
+| **VM** `Omarchy` `macOS` `nftables` | Isolated workspace inside a VM | [VM guide](skills/claude-guardian/references/vm-guidance.md) · [Advanced route (reverse tunnel/recovery)](skills/claude-guardian/references/advanced-route.md) |
+| **VPS** `Ubuntu 24.04` `Windows 4C8G` `RDP` | Remote dev machine (Ubuntu `Xvfb + noVNC` / Windows 4 vCPU 8 GB via `official Windows RDP`) | [VPS guide](skills/claude-guardian/references/vps-guidance.md) |
 
-Output files (`--output`, `--evidence-output`, dashboard HTML) are always new files and never overwrite. Plans, receipts and restores for `repair_cli.py` and `recovery_cli.py` are in [offline recovery](docs/offline-recovery.md); the environment entry declaration is in [environment entry](docs/environment-entry-decision.md).
+- **Cleanup & boundaries:** [macOS](skills/claude-guardian/references/cleanup-cli-usage.md) / [Windows PowerShell](skills/claude-guardian/references/windows-cleanup.md) / [Linux](skills/claude-guardian/references/linux-cleanup.md), [trace cleanup](skills/claude-guardian/references/trace-cleanup.md), [illegal tools cleanup](skills/claude-guardian/references/illegal-tools-cleanup.md); full rules in [contact and authorization boundaries](skills/claude-guardian/references/contact-and-safety.md) and [environment entry](docs/environment-entry-decision.md).
 
-</details>
+<a id="documentation"></a>
+## Documentation (see Wiki for details)
 
-## Documentation
-
-| Start here | Contents |
+| Topic | Links |
 | --- | --- |
-| [**Wiki**](https://github.com/DUNHKpcc/Claude-Guardian/wiki) | User-facing tutorials (generated from the repository; edit the repository, see `tools/export_wiki.py`) |
-| [Skill entry](skills/claude-guardian/SKILL.md) | Conversation order, tool entries and on-demand loading rules |
-| [Local, VM and VPS](skills/claude-guardian/references/routes-and-platforms.md) | Route choice, target boundaries and lifecycle |
-| [Accounts and payment prep](skills/claude-guardian/references/accounts-and-payments.md) | Subscription stage, channel prerequisites and payment handoff |
-| [Account signup and pacing](skills/claude-guardian/references/account-onboarding.md) | Email, Free→Pro→Max intervals, quota and education email |
-| [Mobile anti-ban notes](skills/claude-guardian/references/mobile-guidance.md) | iOS / Android checklist, removing the SIM on Android |
-| [Ban appeal](skills/claude-guardian/references/ban-appeal.md) | Appeal template, 2–7 day reply window, use after reinstatement |
-| [Fixed egress IP sources](skills/claude-guardian/references/egress-ip-options.md) | Airport, self-built proxy, shared residential; recommendations and the short self-build prompt |
-| [Local Clash and firewall](skills/claude-guardian/references/local-firewall-prompts.md) | Windows firewall (prompt-guided), PF script on Mac |
-| [VM guide](skills/claude-guardian/references/vm-guidance.md) | Guest OS, dedicated LAN NIC, build order, fail-closed firewall |
-| [VPS guide](skills/claude-guardian/references/vps-guidance.md) | Dev machine, consistent environment, remote desktop, firewall |
-| [Route optimization](skills/claude-guardian/references/line-optimization.md) | Item-by-item diagnosis and tuning, change cards and rollback |
-| [Network and remedies](skills/claude-guardian/references/network-and-remedies.md) | Interpreting evidence for proxy, DNS, IPv4/IPv6, UDP/WebRTC |
-| [Environment dashboard](docs/environment-dashboard.md) | Build an offline page from an existing report, no new check |
-| [Rules extension candidate](docs/rules-extension-plan.md) | Private diff, input binding and current execution limits |
-| [Incidents and cleanup](skills/claude-guardian/references/incidents-and-integrations.md) | Failures, retained scope, appeals and integration boundaries |
-| [Source library](skills/claude-guardian/references/source-library.md) | Bundled originals, sections and sources by topic |
+| **Start & overview** | [**Wiki**](https://github.com/DUNHKpcc/Claude-Guardian/wiki) · [Skill entry](skills/claude-guardian/SKILL.md) · [Local, VM & VPS](skills/claude-guardian/references/routes-and-platforms.md) |
+| **Accounts & payments** | [Accounts & payment prep](skills/claude-guardian/references/accounts-and-payments.md) · [Signup & pacing](skills/claude-guardian/references/account-onboarding.md) · [Mobile anti-ban](skills/claude-guardian/references/mobile-guidance.md) · [Ban appeal](skills/claude-guardian/references/ban-appeal.md) |
+| **Network & tuning** | [Fixed egress IP](skills/claude-guardian/references/egress-ip-options.md) · [Route optimization](skills/claude-guardian/references/line-optimization.md) · [Network & remedies](skills/claude-guardian/references/network-and-remedies.md) |
+| **Incidents & tools** | [Incidents & cleanup](skills/claude-guardian/references/incidents-and-integrations.md) · [Environment dashboard](docs/environment-dashboard.md) · [Rules extension](docs/rules-extension-plan.md) |
+| **Source originals** | [Source library](skills/claude-guardian/references/source-library.md) (keeps original attribution & licenses) |
 
-Source originals keep their own attribution and license, and related answers cite them.
-
-## Development and verification
+## Development & verification
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -245,23 +149,29 @@ python3 -m compileall -q skills/claude-guardian/scripts
 python3 tools/package_skill.py --help
 ```
 
-When packaging, use `--output` for a new ZIP path in your own temporary directory; tests use synthetic data only. CI runs unit, regression and deterministic packaging checks on Linux, macOS and Windows. What changed is in the [CHANGELOG](CHANGELOG.md); why is in the [decision log](docs/decisions.md).
+Tests use synthetic data only across Linux, macOS, and Windows CI. See [CHANGELOG](CHANGELOG.md), [decision log](docs/decisions.md), and submit real-machine feedback via [device report](https://github.com/DUNHKpcc/Claude-Guardian/issues/new?template=device-report.yml).
 
-**Real-device verification and feedback:** the author verified these tutorials and scripts on their own Mac, Windows, VM and VPS, and the Clash Verge write and rollback and the whole-machine egress ruling on Mac went through item-by-item real-device acceptance (see [ADR-039](docs/decisions.md)). Tell us which item you used, how it went and what needed adjusting through the [device report](https://github.com/DUNHKpcc/Claude-Guardian/issues/new?template=device-report.yml).
+<details>
+<summary><strong>Developers: CLI entry points</strong></summary>
+
+Run from the repo root (on Windows use `py -3`):
+
+- `python3 skills/claude-guardian/scripts/interview_cli.py --target-ref laptop-a --account-ref account-a` — full interview & resume ([notes](docs/interview-resume.md))
+- `python3 skills/claude-guardian/scripts/guardian.py --help` — simplified interview, checks, offline analysis & plans
+- `python3 skills/claude-guardian/scripts/network_check.py run --target-ref laptop-a` — network check & failure drill
+- `python3 skills/claude-guardian/scripts/egress_verifier.py check --input evidence.json` — whole-machine IPv4-only ruling
+
+Full list (`status_dashboard.py`, `inventory_cli.py`, `repair_cli.py`, `recovery_cli.py`, `cleanup_cli.py`, etc.) in [scripts index](skills/claude-guardian/references/scripts-index.md); contracts & recovery in [inventory notes](docs/inventory-cli.md) and [offline recovery](docs/offline-recovery.md).
+
+</details>
 
 ## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=DUNHKpcc/Claude-Guardian&type=Date)](https://www.star-history.com/?repos=DUNHKpcc%2FClaude-Guardian&type=date)
 
-## Community channels
+## Community & license
 
-- Telegram channel: [https://t.me/+q4D4_Qf_FIs5NDk1](https://t.me/+q4D4_Qf_FIs5NDk1)
-- QQ: 1048450370
+- **Telegram:** [https://t.me/+q4D4_Qf_FIs5NDk1](https://t.me/+q4D4_Qf_FIs5NDk1) · **QQ:** Group 1 `1124987353` (full) · Group 2 `1048450370`
+- **Feedback:** report bugs via [Issues](https://github.com/DUNHKpcc/Claude-Guardian/issues) with OS, version, and repro steps—never post accounts, credentials, subscription links, or full configs.
 
-Swap experience and share usage in the channel; for problem reports and suggestions use Issues so they are on record.
-
-## Feedback and license
-
-Report problems through [Issues](https://github.com/DUNHKpcc/Claude-Guardian/issues), or submit docs, synthetic samples and regression tests. Include your system, version, reproduction steps and expected result, and keep accounts, credentials, subscription links and full proxy configs out of it.
-
-Code is licensed **[GPL-3.0-only](LICENSE)**. Source originals keep their existing attribution and license notices.
+Code is licensed **[GPL-3.0-only](LICENSE)**; bundled sources retain their own attribution and license notices.
