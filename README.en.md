@@ -27,27 +27,17 @@ Claude-Guardian is a Skill for Agents: it equips your Agent with real-world expe
 
 ## Partners
 
-<table align="center">
-  <tr>
-    <td align="center" colspan="2">
-      <a href="https://proxylane.dev/go/cg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/partners/proxylane-en-dark.png"><img src="docs/partners/proxylane-en-light.png" alt="ProxyLane · static residential IP for Claude" width="780" /></picture></a>
-      <br />
-      ProxyLane · dedicated static residential IP for Claude: native ISP, strict IP and subnet screening. Code <code>GUARDIAN30</code> takes 30% off static IPs. Click the image to open.
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <a href="https://api.dpccgaming.xyz"><img src="docs/partners/dpcc-api.webp" alt="DPCC API" width="380" /></a>
-      <br />
-      Don't want to set things up yourself? Try DPCC API — click the image.
-    </td>
-    <td align="center">
-      <a href="https://api.dpccgaming.xyz/guardian"><img src="docs/partners/guardian-setup.webp" alt="Claude-Guardian setup service and Skill website" width="380" /></a>
-      <br />
-      Prefer not to set it up yourself? Done-for-you setup and the Skill website are here — click the image.
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <p>
+    <a href="https://proxylane.dev/go/cg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/partners/proxylane-en-dark.png"><img src="docs/partners/proxylane-en-light.png" alt="ProxyLane · static residential IP for Claude" width="780" /></picture></a><br />
+    ProxyLane · dedicated static residential IP for Claude: native ISP, strict IP and subnet screening. Code <code>GUARDIAN30</code> takes 30% off static IPs. Click the image to open.
+  </p>
+  <p>
+    <a href="https://api.dpccgaming.xyz"><img src="docs/partners/dpcc-api.webp" alt="DPCC API" width="380" /></a>&nbsp;&nbsp;
+    <a href="https://api.dpccgaming.xyz/guardian"><img src="docs/partners/guardian-setup.webp" alt="Claude-Guardian setup service and Skill website" width="380" /></a><br />
+    <sub><b>Left · DPCC API</b>: Don't want to set things up yourself? Click to open ｜ <b>Right · Setup & Website</b>: Done-for-you setup and Skill website — click to open</sub>
+  </p>
+</div>
 
 ## Capabilities
 

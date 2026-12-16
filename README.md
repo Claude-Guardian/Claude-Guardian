@@ -48,39 +48,22 @@ Claude-Guardian 是一个给 Agent 用的 Skill：把实战经验、结构化资
 
 ## Partners
 
-<table align="center">
-  <tr>
-    <td align="center" colspan="2">
-      <a href="https://proxylane.dev/?r=xrrkv5c14udx9pfz41f62icz"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/partners/proxylane-zh-dark.png"><img src="docs/partners/proxylane-zh-light.png" alt="ProxyLane · Claude 专用静态住宅 IP" width="780" /></picture></a>
-      <br />
-      ProxyLane · Claude 专用独享静态住宅 IP，原生 ISP，严格筛查 IP 和子网，优惠码：<code>GUARDIAN30</code>（静态 IP 7 折），点击图片即可跳转
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <a href="https://api.dpccgaming.xyz"><img src="docs/partners/dpcc-api.webp" alt="DPCC API" width="380" /></a>
-      <br />
-      懒得自己配环境？试试 DPCC API，满血Claude，点击图片即可跳转
-    </td>
-    <td align="center">
-      <a href="https://api.dpccgaming.xyz/guardian"><img src="docs/partners/guardian-setup.webp" alt="Claude-Guardian 代搭建 · Skill 官网" width="380" /></a>
-      <br />
-      不想自己搭？可以找人代搭建，Skill 官网也在这里，点击图片即可跳转
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <a href="https://api.dpccgaming.xyz/guardian/services?category=mac_mini"><img src="docs/partners/mac-mini.png" alt="海外 Mac mini 托管 · 远程连接使用 Claude" width="380" /></a>
-      <br />
-      海外 Mac mini 托管，无需担心KYC和封号，远程连接使用 Claude，点击图片即可跳转
-    </td>
-    <td align="center">
-      <a href="https://www.qsu.hk/aff/WQWMVWIF"><img src="docs/partners/qiansu.png" alt="千宿网络 · 源头自营双 ISP 住宅 VPS" width="380" /></a>
-      <br />
-      千宿网络 · 源头自营双 ISP 住宅 VPS，纯净住宅 IP，优惠码：<code>qsuyun888</code>，点击图片即可跳转
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <p>
+    <a href="https://proxylane.dev/?r=xrrkv5c14udx9pfz41f62icz"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/partners/proxylane-zh-dark.png"><img src="docs/partners/proxylane-zh-light.png" alt="ProxyLane · Claude 专用静态住宅 IP" width="780" /></picture></a><br />
+    ProxyLane · Claude 专用独享静态住宅 IP，原生 ISP，严格筛查 IP 和子网，优惠码：<code>GUARDIAN30</code>（静态 IP 7 折），点击图片即可跳转
+  </p>
+  <p>
+    <a href="https://api.dpccgaming.xyz"><img src="docs/partners/dpcc-api.webp" alt="DPCC API" width="380" /></a>&nbsp;&nbsp;
+    <a href="https://api.dpccgaming.xyz/guardian"><img src="docs/partners/guardian-setup.webp" alt="Claude-Guardian 代搭建 · Skill 官网" width="380" /></a><br />
+    <sub><b>左 · DPCC API</b>：懒得自己配环境？试试满血 Claude ｜ <b>右 · 代搭建 / Skill 官网</b>：不想自己搭？点击图片跳转</sub>
+  </p>
+  <p>
+    <a href="https://api.dpccgaming.xyz/guardian/services?category=mac_mini"><img src="docs/partners/mac-mini.png" alt="海外 Mac mini 托管 · 远程连接使用 Claude" width="380" /></a>&nbsp;&nbsp;
+    <a href="https://www.qsu.hk/aff/WQWMVWIF"><img src="docs/partners/qiansu.png" alt="千宿网络 · 源头自营双 ISP 住宅 VPS" width="380" /></a><br />
+    <sub><b>左 · 海外 Mac mini 托管</b>：无需担心 KYC 和封号，远程连接使用 Claude ｜ <b>右 · 千宿网络</b>：源头自营双 ISP 纯净住宅 VPS，优惠码：<code>qsuyun888</code></sub>
+  </p>
+</div>
 
 ## 核心能力
 

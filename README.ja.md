@@ -27,27 +27,17 @@ Claude-Guardian は Agent 向けの Skill です。実体験・資料ライブ�
 
 ## パートナー
 
-<table align="center">
-  <tr>
-    <td align="center" colspan="2">
-      <a href="https://proxylane.dev/go/cg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/partners/proxylane-ja-dark.png"><img src="docs/partners/proxylane-ja-light.png" alt="ProxyLane · Claude 用固定住宅 IP" width="780" /></picture></a>
-      <br />
-      ProxyLane · Claude 用の専有固定住宅 IP。ネイティブ ISP、IP とサブネットを厳格審査。コード <code>GUARDIAN30</code> で固定 IP が 30% オフ。画像をクリックで移動します。
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <a href="https://api.dpccgaming.xyz"><img src="docs/partners/dpcc-api.webp" alt="DPCC API" width="380" /></a>
-      <br />
-      自分で設定したくない場合は DPCC API をお試しください。画像をクリックしてください。
-    </td>
-    <td align="center">
-      <a href="https://api.dpccgaming.xyz/guardian"><img src="docs/partners/guardian-setup.webp" alt="Claude-Guardian 設定代行サービスと Skill ウェブサイト" width="380" /></a>
-      <br />
-      自分で設定したくない場合は、設定代行サービスと Skill ウェブサイトはこちら。画像をクリックしてください。
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <p>
+    <a href="https://proxylane.dev/go/cg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/partners/proxylane-ja-dark.png"><img src="docs/partners/proxylane-ja-light.png" alt="ProxyLane · Claude 用固定住宅 IP" width="780" /></picture></a><br />
+    ProxyLane · Claude 用の専有固定住宅 IP。ネイティブ ISP、IP とサブネットを厳格審査。コード <code>GUARDIAN30</code> で固定 IP が 30% オフ。画像をクリックで移動します。
+  </p>
+  <p>
+    <a href="https://api.dpccgaming.xyz"><img src="docs/partners/dpcc-api.webp" alt="DPCC API" width="380" /></a>&nbsp;&nbsp;
+    <a href="https://api.dpccgaming.xyz/guardian"><img src="docs/partners/guardian-setup.webp" alt="Claude-Guardian 設定代行サービスと Skill ウェブサイト" width="380" /></a><br />
+    <sub><b>左 · DPCC API</b>：自分で設定したくない場合はこちら ｜ <b>右 · 設定代行 / 公式サイト</b>：設定代行サービスと Skill ウェブサイトはこちら</sub>
+  </p>
+</div>
 
 ## できること
 
