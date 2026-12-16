@@ -29,6 +29,10 @@ Claude-Guardian is a Skill for Agents: it equips your Agent with real-world expe
 
 <div align="center">
   <p>
+    <a href="https://www.adspower.net/share/PcqC78"><img src="docs/partners/adspower.jpg" alt="AdsPower Antidetect Browser · Isolated browser profiles" width="780" /></a><br />
+    AdsPower Antidetect Browser · "one window, one account, one IP" isolated profiles to reduce ban risk. Sign up via the link before 2027-04-30 for a free <b>10-profile 7-day trial</b> (activate under "Free Trial" at the bottom-left of the client). Code <code>PcqC78</code>: 10% off first 30-day plan, extra 5% off other plans (up to 50% off 360-day plans in Dec). Click to open.
+  </p>
+  <p>
     <a href="https://proxylane.dev/go/cg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/partners/proxylane-en-dark.png"><img src="docs/partners/proxylane-en-light.png" alt="ProxyLane · static residential IP for Claude" width="780" /></picture></a><br />
     ProxyLane · dedicated static residential IP for Claude: native ISP, strict IP and subnet screening. Code <code>GUARDIAN30</code> takes 30% off static IPs. Click the image to open.
   </p>

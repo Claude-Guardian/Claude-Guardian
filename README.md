@@ -50,6 +50,10 @@ Claude-Guardian 是一个给 Agent 用的 Skill：把实战经验、结构化资
 
 <div align="center">
   <p>
+    <a href="https://www.adspower.net/share/PcqC78"><img src="docs/partners/adspower.jpg" alt="AdsPower 指纹浏览器 · 独立浏览器环境" width="780" /></a><br />
+    AdsPower 指纹浏览器 · “一窗口一账号一 IP” 独立环境，降低封号风险。2027-04-30 前通过邀请链接注册可免费领 <b>10 环境周卡</b>（客户端左下角「免费试用」激活）；优惠码 <code>PcqC78</code> 首订 30 天 9 折、其余套餐折上 95 折（12 月大促 360 天最低 5 折），点击图片即可跳转
+  </p>
+  <p>
     <a href="https://proxylane.dev/?r=xrrkv5c14udx9pfz41f62icz"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/partners/proxylane-zh-dark.png"><img src="docs/partners/proxylane-zh-light.png" alt="ProxyLane · Claude 专用静态住宅 IP" width="780" /></picture></a><br />
     ProxyLane · Claude 专用独享静态住宅 IP，原生 ISP，严格筛查 IP 和子网，优惠码：<code>GUARDIAN30</code>（静态 IP 7 折），点击图片即可跳转
   </p>

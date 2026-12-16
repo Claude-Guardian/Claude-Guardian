@@ -29,6 +29,10 @@ Claude-Guardian は Agent 向けの Skill です。実体験・資料ライブ�
 
 <div align="center">
   <p>
+    <a href="https://www.adspower.net/share/PcqC78"><img src="docs/partners/adspower.jpg" alt="AdsPower アンチディテクトブラウザ · 独立ブラウザ環境" width="780" /></a><br />
+    AdsPower アンチディテクトブラウザ · 「1 ウィンドウ 1 アカウント 1 IP」の独立環境で BAN リスクを低減。2027-04-30 までに紹介リンクから登録すると <b>10 環境・7 日間無料体験</b>（クライアント左下の「無料体験」で有効化）。コード <code>PcqC78</code> で初回 30 日プラン 10% オフ・その他プランさらに 5% オフ（12 月セール 360 日最大 50% オフ）。画像をクリックで移動します。
+  </p>
+  <p>
     <a href="https://proxylane.dev/go/cg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/partners/proxylane-ja-dark.png"><img src="docs/partners/proxylane-ja-light.png" alt="ProxyLane · Claude 用固定住宅 IP" width="780" /></picture></a><br />
     ProxyLane · Claude 用の専有固定住宅 IP。ネイティブ ISP、IP とサブネットを厳格審査。コード <code>GUARDIAN30</code> で固定 IP が 30% オフ。画像をクリックで移動します。
   </p>
